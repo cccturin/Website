@@ -550,3 +550,55 @@ a:hover { color: var(--warm-brown); }
 @media (max-width: 720px) {
   .footer-credit { justify-content: flex-start; }
 }
+
+/* Embedded calendars and forms (facility.html, events.html, youth-group.html) */
+.embed-frame {
+  background: var(--bg-alt);
+  border: 1px solid rgba(122, 92, 69, 0.15);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.embed-frame::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sandstone), var(--sky-blue), var(--warm-brown));
+}
+
+.calendar-wrapper {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.calendar-wrapper iframe {
+  display: block;
+  width: 100%;
+  min-height: 620px;
+  border: 0;
+}
+
+.embed-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: rgba(122, 174, 196, 0.12);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.embed-note .dot {
+  width: 7px;
+  height: 7px;
+  background: var(--sky-blue-deep);
+  border-radius: 50%;
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+}

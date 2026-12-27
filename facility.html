@@ -85,38 +85,7 @@ nav: facility
     font-size: 1.05rem;
   }
 
-  /* Embed frames */
-  .embed-frame {
-    background: var(--bg-alt);
-    border: 1px solid rgba(122, 92, 69, 0.15);
-    border-radius: var(--radius-lg);
-    padding: clamp(1rem, 2.5vw, 1.8rem);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .embed-frame::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--sandstone), var(--sky-blue), var(--warm-brown));
-  }
-
-  .calendar-wrapper {
-    position: relative;
-    width: 100%;
-    background: #fff;
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .calendar-wrapper iframe {
-    display: block;
-    width: 100%;
-    min-height: 620px;
-    border: 0;
-  }
-
+  /* Request form embed */
   .zap-wrapper {
     position: relative;
     width: 100%;
@@ -129,26 +98,6 @@ nav: facility
     width: 100%;
     min-height: 2500px;
     border: 0;
-  }
-
-  .embed-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    margin-top: 1rem;
-    padding: 0.8rem 1rem;
-    background: rgba(122, 174, 196, 0.12);
-    border-radius: var(--radius);
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-  }
-  .embed-note .dot {
-    width: 7px;
-    height: 7px;
-    background: var(--sky-blue-deep);
-    border-radius: 50%;
-    margin-top: 0.55rem;
-    flex-shrink: 0;
   }
 
   /* Divider between steps */
@@ -257,7 +206,7 @@ nav: facility
       <div class="embed-frame">
         <div class="calendar-wrapper">
           <iframe
-            src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FNew_York&showPrint=0&mode=WEEK&title=Facility%20Use&src=Y2NjdHVyaW5AZ21haWwuY29t&color=%23f6bf26"
+            src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FNew_York&showPrint=0&mode=WEEK&title=Facility%20Use&src=Y2NjdHVyaW5AZ21haWwuY29t&color=%23f6bf26&src=Y19hM2NjNTM2YTc5OGRhZDU5ZDA1OTIzM2YwN2JlMmU2OGU2ZGI5MjA2YTQ4MWE5NGMyMjU4NDNlZGU3MjM5ZjU5QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23039be5&src=Y18xMjFiODI3OTk0NWI3MGM0MDk5ODA3N2ExZmFhZjBkZDJhM2VhNmFkNjNiMjZjYmE2ODFiZmNkY2Y3OWQ1MWVlQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&color=%230b8043"
             title="CCC facility availability calendar"
             frameborder="0"
             scrolling="no"
@@ -266,7 +215,7 @@ nav: facility
         </div>
         <div class="embed-note">
           <span class="dot"></span>
-          <span>Calendar loads directly from Google - switch between week, month, and agenda views using the controls in the top-right of the calendar.</span>
+          <span>Bookings are in yellow, Youth Group events are in blue, and other public events are in green. The building is in use during all of them. Calendar loads directly from Google - switch between week, month, and agenda views using the controls in the top-right of the calendar.</span>
         </div>
       </div>
     </div>
