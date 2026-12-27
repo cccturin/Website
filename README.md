@@ -31,7 +31,7 @@ and `{% include footer.html %}` mark where the shared pieces go.
 - `index.html` — Homepage (includes featured event promo banner)
 - `about.html` — About page
 - `events.html` — Upcoming events (featured event + details, drop-off info)
-- `youth-group.html` — Youth Group info
+- `youth-group.html` — Youth Group info with live Google Calendar
 - `facility.html` — Facility Use page with live Google Calendar + Zapier request form
 - `rent-ccc.html` — Redirect from the old rental URL to `facility.html` (keeps old links working)
 - `styles.css` — Shared stylesheet (brand tokens, nav, footer, base styles)
@@ -81,9 +81,11 @@ Both loaded from Google Fonts via `<link>` in each page's `<head>`.
 All page content lives directly in the HTML — no build step, no framework. Open any `.html` file in a text editor and edit the text. Common edits:
 
 - **Phone / email / address:** the footer copy lives in `_includes/footer.html`; they also appear in the body of `about.html` and `index.html`. Search for `315-771-7968` or `info@cccturin.com` to find them.
-- **Youth group schedule:** edit `youth-group.html` — the schedule panel is near the top.
+- **Youth group schedule:** don't edit the site. Add events to the "CCC Youth Group (Public)" Google Calendar, and they appear on `youth-group.html` and in blue on the `facility.html` calendar.
+- **Youth "Next up" panel:** off until `google_calendar_api_key` is set in `_config.yml`. See the note in that file.
 - **Rental embeds:** the Google Calendar `<iframe>` and Zapier form `<iframe>` live in `facility.html`. If those URLs change, replace the `src` attributes.
-- **Events:** edit `events.html` to update the featured event. The homepage promo banner (the "May 02" card) is in `index.html` — search for `EVENT PROMO` to find it. When the Give & Take passes, either swap in the next event's details or remove both blocks and set the homepage promo / events page to a "no upcoming events" state.
+- **Events calendar:** add events to the "CCC Events (Public)" Google Calendar, and they appear on `events.html` and in green on the `facility.html` calendar.
+- **Featured event:** edit `events.html` to update it. The homepage promo banner (the "May 01" card) is in `index.html` — search for `EVENT PROMO` to find it. When the Give & Take passes, either swap in the next event's details or remove both blocks and set the homepage promo / events page to a "no upcoming events" state.
 
 ## Accessibility notes
 

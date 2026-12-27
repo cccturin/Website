@@ -3,3 +3,9 @@
 # every page when GitHub Pages builds the site.
 exclude:
   - README.md
+
+# Optional. A Google Calendar API key turns on the "Next up" panel on the
+# Youth Group page, which reads the next event straight from the youth calendar.
+# Leave it blank to hide the panel. This key is visible to the public, so in
+# Google Cloud restrict it to the cccturin.com website and the Calendar API only.
+google_calendar_api_key: ""
