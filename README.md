@@ -82,7 +82,7 @@ All page content lives directly in the HTML — no build step, no framework. Ope
 
 - **Phone / email / address:** the footer copy lives in `_includes/footer.html`; they also appear in the body of `about.html` and `index.html`. Search for `315-771-7968` or `info@cccturin.com` to find them.
 - **Youth group schedule:** don't edit the site. Add events to the "CCC Youth Group (Public)" Google Calendar, and they appear on `youth-group.html` and in blue on the `facility.html` calendar.
-- **Youth "Next up" panel:** off until `google_calendar_api_key` is set in `_config.yml`. See the note in that file.
+- **Youth "Next up" panel:** off until `youth_next_event_url` is set in `_config.yml`. It reads from a small Google Apps Script, with a copy in `apps-script/next-youth-event.gs`. No API key is involved.
 - **Rental embeds:** the Google Calendar `<iframe>` and Zapier form `<iframe>` live in `facility.html`. If those URLs change, replace the `src` attributes.
 - **Events calendar:** add events to the "CCC Events (Public)" Google Calendar, and they appear on `events.html` and in green on the `facility.html` calendar.
 - **Featured event:** edit `events.html` to update it. The homepage promo banner (the "May 01" card) is in `index.html` — search for `EVENT PROMO` to find it. When the Give & Take passes, either swap in the next event's details or remove both blocks and set the homepage promo / events page to a "no upcoming events" state.
