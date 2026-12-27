@@ -53,7 +53,6 @@ nav: youth
     margin: 1rem 0 2rem;
     max-width: 600px;
   }
-  .youth-calendar .calendar-wrapper iframe { min-height: 520px; }
 
   /* "Next up" panel, filled in from the youth calendar */
   .schedule-panel {
@@ -192,7 +191,7 @@ nav: youth
       partnering with Abundant Life Fellowship of Boonville.
     </p>
 
-    {% if site.google_calendar_api_key and site.google_calendar_api_key != "" %}
+    {% if site.youth_next_event_url and site.youth_next_event_url != "" %}
     <!-- NEXT UP: filled in from the youth calendar by the script at the bottom
          of this page. Stays hidden if there are no upcoming events. -->
     <div class="schedule-panel" id="nextUp" hidden>
@@ -228,13 +227,13 @@ nav: youth
     <span class="accent-line"></span>
     <h2>Upcoming dates.</h2>
     <p class="calendar-intro">
-      Our youth leaders keep this calendar current. If nothing is listed yet,
-      check back soon.
+      Our youth leaders keep this calendar current. It opens on this month, so
+      use the arrows to look ahead.
     </p>
     <div class="embed-frame">
       <div class="calendar-wrapper">
         <iframe
-          src="https://calendar.google.com/calendar/embed?wkst=1&ctz=America%2FNew_York&showPrint=0&mode=AGENDA&title=Youth%20Group&src=Y19hM2NjNTM2YTc5OGRhZDU5ZDA1OTIzM2YwN2JlMmU2OGU2ZGI5MjA2YTQ4MWE5NGMyMjU4NDNlZGU3MjM5ZjU5QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23039be5"
+          src="https://calendar.google.com/calendar/embed?wkst=1&ctz=America%2FNew_York&showPrint=0&mode=MONTH&title=Youth%20Group&src=Y19hM2NjNTM2YTc5OGRhZDU5ZDA1OTIzM2YwN2JlMmU2OGU2ZGI5MjA2YTQ4MWE5NGMyMjU4NDNlZGU3MjM5ZjU5QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23039be5"
           title="CCC Youth Group calendar"
           frameborder="0"
           scrolling="no"
@@ -287,16 +286,12 @@ nav: youth
 
 {% include footer.html %}
 
-{% if site.google_calendar_api_key and site.google_calendar_api_key != "" %}
+{% if site.youth_next_event_url and site.youth_next_event_url != "" %}
 <script>
   // Fill the "Next up" panel from the youth calendar. On any problem the panel
   // stays hidden and the embedded calendar still shows the schedule.
   (function () {
-    var calendarId = "c_a3cc536a798dad59d059233f07be2e68e6db9206a481a94c225843ede7239f59@group.calendar.google.com";
-    var url = "https://www.googleapis.com/calendar/v3/calendars/" +
-      encodeURIComponent(calendarId) + "/events?singleEvents=true&orderBy=startTime&maxResults=1" +
-      "&timeMin=" + encodeURIComponent(new Date().toISOString()) +
-      "&key=" + encodeURIComponent({{ site.google_calendar_api_key | jsonify }});
+    var url = {{ site.youth_next_event_url | jsonify }};
 
     function format(date, options) {
       options.timeZone = "America/New_York";
