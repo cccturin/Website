@@ -85,19 +85,13 @@ nav: facility
     font-size: 1.05rem;
   }
 
-  /* Request form embed */
-  .zap-wrapper {
+  /* Request form embed (embed.js sets the iframe height) */
+  .request-wrapper {
     position: relative;
     width: 100%;
     background: var(--linen);
     border-radius: var(--radius);
     overflow: hidden;
-  }
-  .zap-wrapper iframe {
-    display: block;
-    width: 100%;
-    min-height: 2500px;
-    border: 0;
   }
 
   /* Divider between steps */
@@ -242,14 +236,9 @@ nav: facility
       </div>
 
       <div class="embed-frame">
-        <div class="zap-wrapper">
-          <iframe
-            src="https://interfaces.zapier.com/embed/page/cmiqg7pt0005qa4os8efvclzl?noBackground=false"
-            title="CCC facility use request form"
-            data-testid="cmiqg7pt0005qa4os8efvclzl-zapier-interfaces-page-embed-iframe"
-            frameborder="0"
-            loading="lazy">
-          </iframe>
+        <div class="request-wrapper">
+          <div data-rental-request><a href="https://portal.cccturin.com/request">Request the building</a></div>
+          <script async src="https://portal.cccturin.com/embed.js"></script>
         </div>
       </div>
     </div>

@@ -32,7 +32,7 @@ and `{% include footer.html %}` mark where the shared pieces go.
 - `about.html` — About page
 - `events.html` — Upcoming events (featured event + details, drop-off info)
 - `youth-group.html` — Youth Group info with live Google Calendar
-- `facility.html` — Facility Use page with live Google Calendar + Zapier request form
+- `facility.html` — Facility Use page with live Google Calendar + building request form
 - `rent-ccc.html` — Redirect from the old rental URL to `facility.html` (keeps old links working)
 - `styles.css` — Shared stylesheet (brand tokens, nav, footer, base styles)
 - `_includes/header.html`, `_includes/footer.html` — Shared nav and footer (see above)
@@ -83,7 +83,7 @@ All page content lives directly in the HTML — no build step, no framework. Ope
 - **Phone / email / address:** the footer copy lives in `_includes/footer.html`; they also appear in the body of `about.html` and `index.html`. Search for `315-771-7968` or `info@cccturin.com` to find them.
 - **Youth group schedule:** don't edit the site. Add events to the "CCC Youth Group (Public)" Google Calendar, and they appear on `youth-group.html` and in blue on the `facility.html` calendar.
 - **Youth "Next up" panel:** off until `youth_next_event_url` is set in `_config.yml`. It reads from a small Google Apps Script, with a copy in `apps-script/next-youth-event.gs`. No API key is involved.
-- **Rental embeds:** the Google Calendar `<iframe>` and Zapier form `<iframe>` live in `facility.html`. If those URLs change, replace the `src` attributes.
+- **Rental embeds:** the Google Calendar `<iframe>` and the building request form live in `facility.html`. The form comes from `portal.cccturin.com`: its `embed.js` script fills the `data-rental-request` div and sets the height. If those URLs change, update them there.
 - **Events calendar:** add events to the "CCC Events (Public)" Google Calendar, and they appear on `events.html` and in green on the `facility.html` calendar.
 - **Featured event:** edit `events.html` to update it. The homepage promo banner (the "May 01" card) is in `index.html` — search for `EVENT PROMO` to find it. When the Give & Take passes, either swap in the next event's details or remove both blocks and set the homepage promo / events page to a "no upcoming events" state.
 
